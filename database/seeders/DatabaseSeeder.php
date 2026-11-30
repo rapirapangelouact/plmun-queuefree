@@ -18,15 +18,15 @@ class DatabaseSeeder extends Seeder
         // Admin account
         User::create([
             'name'     => 'Administrator',
-            'email'    => 'admin@plmun.test',
-            'password' => Hash::make('password'),
+            'email'    => 'admin@plmun.edu.ph',
+            'password' => Hash::make('adminpassword'),
             'role'     => 'admin',
         ]);
 
         // Sample staff accounts
         User::create([
             'name'        => 'Registrar Staff',
-            'email'       => 'registrar@plmun.test',
+            'email'       => 'registrar@plmun.edu.ph',
             'password'    => Hash::make('password'),
             'role'        => 'staff',
             'window_name' => 'Registrar Window 1',
@@ -35,7 +35,7 @@ class DatabaseSeeder extends Seeder
 
         User::create([
             'name'        => 'Cashier Staff',
-            'email'       => 'cashier@plmun.test',
+            'email'       => 'cashier@plmun.edu.ph',
             'password'    => Hash::make('password'),
             'role'        => 'staff',
             'window_name' => 'Cashier Window 1',

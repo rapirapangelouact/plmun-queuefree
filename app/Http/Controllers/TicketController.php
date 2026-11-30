@@ -19,7 +19,10 @@ class TicketController extends Controller
     // Ticket form for the chosen office
     public function create(Service $service)
     {
-        return view('ticket.create', compact('service'));
+        // Dropdown choices for this office (see config/purposes.php)
+        $purposes = config('purposes.' . $service->code, []);
+
+        return view('ticket.create', compact('service', 'purposes'));
     }
 
     // Save the ticket
@@ -29,10 +32,63 @@ class TicketController extends Controller
             'service_id'     => 'required|exists:services,id',
             'student_name'   => 'required|string|max:100',
             'student_number' => 'required|string|max:30',
-            'purpose'        => 'nullable|string|max:150',
         ]);
 
         $service = Service::findOrFail($data['service_id']);
+
+        // ----- Purpose (two dropdowns + "Other" text box) -----
+        $options = config('purposes.' . $service->code, []);
+
+        if (count($options) > 0) {
+            $request->validate([
+                'purpose_category' => 'required|string|max:100',
+            ], [
+                'purpose_category.required' => 'Please choose a category.',
+            ]);
+
+            $category = $request->input('purpose_category');
+            $otherMessage = ['purpose_other.required' => 'Please type what you need.'];
+
+            if ($category === 'Other') {
+                // Student chose "Other" in the first dropdown: they type their own need
+                $request->validate(['purpose_other' => 'required|string|max:100'], $otherMessage);
+
+                $purpose = 'Other - ' . $request->input('purpose_other');
+            } else {
+                // The category must be one of ours
+                if (! isset($options[$category])) {
+                    return back()->withInput()
+                        ->withErrors(['purpose_category' => 'Please choose a valid category.']);
+                }
+
+                $request->validate([
+                    'purpose_item' => 'required|string|max:100',
+                ], [
+                    'purpose_item.required' => 'Please choose what you need.',
+                ]);
+
+                $item = $request->input('purpose_item');
+
+                if ($item === 'Other') {
+                    // Student chose "Other (please specify)" in the second dropdown
+                    $request->validate(['purpose_other' => 'required|string|max:100'], $otherMessage);
+
+                    $purpose = $category . ' - Other: ' . $request->input('purpose_other');
+                } else {
+                    // The item must belong to the chosen category
+                    if (! in_array($item, $options[$category])) {
+                        return back()->withInput()
+                            ->withErrors(['purpose_item' => 'Please choose a valid option.']);
+                    }
+
+                    $purpose = $category . ' - ' . $item;
+                }
+            }
+        } else {
+            // Office has no dropdown choices yet: use the plain text box
+            $request->validate(['purpose_item' => 'nullable|string|max:150']);
+            $purpose = $request->input('purpose_item');
+        }
 
         // If this student is already waiting in this office today, show the old ticket
         $existing = Ticket::today()
@@ -54,7 +110,7 @@ class TicketController extends Controller
             'service_id'     => $service->id,
             'student_name'   => $data['student_name'],
             'student_number' => $data['student_number'],
-            'purpose'        => $data['purpose'] ?? null,
+            'purpose'        => $purpose,
             'status'         => 'waiting',
         ]);
 
