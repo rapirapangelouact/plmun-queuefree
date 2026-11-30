@@ -1,18 +1,5 @@
 <?php
 
-/*
-|--------------------------------------------------------------------------
-| Purpose choices for the ticket form
-|--------------------------------------------------------------------------
-| Structure:
-|   'OFFICE CODE' => [
-|       'Category name' => [ 'Item 1', 'Item 2', ... ],
-|   ]
-|
-| R = Registrar, C = Cashier (the codes you set in Admin > Offices).
-| To add a choice, just add a new line. No other file needs to change.
-*/
-
 return [
 
     'R' => [
@@ -22,6 +9,17 @@ return [
             'Diplomas and Certificates of Graduation',
             'Certified True Copies (CTC)',
         ],
+        'Certifications & Verifications' => [
+            'Certificate of Enrollment / Registration',
+            'Certificate of Grades',
+            'Certificate of Graduation / Completion',
+        ],
+        'Enrollment & Academic Administration' => [
+            'Class Registration & Schedules',
+            'Transfer Credentials (Honorable Dismissal)',
+            'Credit Evaluation',
+            'Record Updates'
+        ]
     ],
 
     // Example only. Replace these with the real Cashier services.
