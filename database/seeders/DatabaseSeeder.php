@@ -11,7 +11,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // The two offices
+        
         $registrar = Service::create(['name' => 'Registrar', 'code' => 'R']);
         $cashier   = Service::create(['name' => 'Cashier',   'code' => 'C']);
 
@@ -23,7 +23,7 @@ class DatabaseSeeder extends Seeder
             'role'     => 'admin',
         ]);
 
-        // Sample staff accounts
+        // Staffs accounts 
         User::create([
             'name'        => 'Registrar Staff',
             'email'       => 'registrar@plmun.edu.ph',

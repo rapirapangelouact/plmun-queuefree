@@ -1,7 +1,7 @@
 <?php
 
 return [
-
+    
     'R' => [
         'Official Academic Documents & Credentials' => [
             'Transcript of Records (TOR) / Form 137 (SF10)',
@@ -22,11 +22,11 @@ return [
         ]
     ],
 
-    // Example only. Replace these with the real Cashier services.
+    
     'C' => [
-        'Payments' => [
-            'Tuition Fee',
-            'Other School Fees',
+        'Registrar & Academic Documents' => [
+            'Transcripts of Records',
+            'Certification & Clearances',
         ],
     ],
 
